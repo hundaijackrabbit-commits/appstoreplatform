@@ -58,22 +58,22 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">Products</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
                   Landing Pages
                 </Link>
               </li>
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
-                  SaaS Tools
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                  Startup Sites
                 </Link>
               </li>
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
                   E-commerce
                 </Link>
               </li>
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
                   Business Sites
                 </Link>
               </li>

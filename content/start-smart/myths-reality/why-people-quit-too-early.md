@@ -1,14 +1,19 @@
 ---
-title: "Why People Quit Too Early: Psychology of Business Building"
+title: "When to Keep Going or Change Your Business Idea"
 slug: "why-people-quit-too-early"
 category: "start-smart"
 cluster: "myths-reality"
 published: true
-wordCount: 3319
-excerpt: "\"I'm not seeing the results I expected. Maybe this isn't working.\""
+wordCount: 3503
+excerpt: "Use a short review cycle to distinguish slow progress from a weak offer. Track qualified conversations, paid trials and repeat orders."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Choose a review date
+
+For two weeks, offer the same service to ten suitable prospects. Log replies, objections and purchases. No replies suggests changing how you reach people. Several requests for a smaller package suggest testing scope.
+
+---
 
 "I'm not seeing the results I expected. Maybe this isn't working."
 
@@ -531,8 +536,11 @@ excerpt: "\"I'm not seeing the results I expected. Maybe this isn't working.\""
 
 **Your breakthrough is likely closer than you think.** The question isn't whether you'll face challenges—it's whether you'll persist through them long enough to reach the success that's waiting on the other side.
 
-**Ready to build persistence strategies? Learn about [realistic business timelines](#) or explore [building resilient business systems](#) to support your entrepreneurial journey.**
+
 
 ---
 
 *This comprehensive analysis provides psychological insights and practical strategies for maintaining persistence through the inevitable challenges of business building.*
+
+**Read next**  
+[Is Starting an Online Business Worth Your Time?](/blog/start-smart/is-starting-an-online-business-worth-it)

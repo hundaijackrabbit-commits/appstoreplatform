@@ -1,14 +1,19 @@
 ---
-title: "How to Accept Bookings Online: Complete Setup Guide"
+title: "How to Accept Online Bookings Without Double Booking"
 slug: "how-to-accept-bookings-online"
 category: "build-and-scale"
 cluster: "digital-transformation"
 published: true
-wordCount: 1946
-excerpt: "\"I spend 3 hours every day just scheduling appointments and managing my calendar.\""
+wordCount: 1983
+excerpt: "Choose between appointment requests and instant confirmation. Set travel buffers, cancellation rules and calendar checks before opening slots."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Test two bookings in a row
+
+A 60-minute mobile appointment with 25 minutes of travel and five minutes of cleanup needs a 90-minute block. Book two test visits, cancel the first and confirm the correct time becomes available again.
+
+---
 
 "I spend 3 hours every day just scheduling appointments and managing my calendar."
 
@@ -468,3 +473,6 @@ Your customers want the convenience of 24/7 booking. Your business needs the eff
 ---
 
 *This comprehensive guide provides everything needed to successfully implement online booking systems for any service-based business.*
+
+**Read next**  
+[Simple Digital Tools for a Small Service Business](/blog/build-and-scale/simple-digital-tools-for-small-business)

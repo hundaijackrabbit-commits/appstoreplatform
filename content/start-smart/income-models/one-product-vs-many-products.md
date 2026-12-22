@@ -1,14 +1,19 @@
 ---
-title: "One Product vs Many Products: Business Focus Strategy"
+title: "Should You Launch One Product or a Full Range?"
 slug: "one-product-vs-many-products"
 category: "start-smart"
 cluster: "income-models"
 published: true
-wordCount: 2602
-excerpt: "\"Should I focus on perfecting one product or diversify with multiple offerings?\""
+wordCount: 2783
+excerpt: "Choose how many products to launch by comparing inventory risk, customer choice and the cost of supporting each additional variation."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Count the combinations
+
+One shirt in four colours and five sizes gives you 20 stock combinations. Three of each means buying 60 units. At $9 each, that ties up $540. Test the most requested sizes before ordering the full range.
+
+---
 
 "Should I focus on perfecting one product or diversify with multiple offerings?"
 
@@ -490,8 +495,11 @@ excerpt: "\"Should I focus on perfecting one product or diversify with multiple 
 
 **Your current stage, resources, and market opportunity should determine your product strategy, but excellence in execution determines your success regardless of approach.**
 
-**Ready to optimize your product strategy? Learn about [building recurring income](#) or explore [brand building strategies](#) to support your product development decisions.**
+
 
 ---
 
 *This comprehensive analysis helps entrepreneurs choose optimal product portfolio strategies based on their resources, market opportunities, and business goals.*
+
+**Read next**  
+[Is Dropshipping Profitable After Fees and Returns?](/blog/start-smart/dropshipping-explained-honestly)

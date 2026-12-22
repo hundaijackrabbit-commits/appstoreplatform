@@ -1,14 +1,19 @@
 ---
-title: "What Pages Every Website Needs: Essential Page Guide for Business Success"
+title: "What Pages Does a Small Business Website Need?"
 slug: "what-pages-every-website-needs"
 category: "start-smart"
 cluster: "website-basics"
 published: true
-wordCount: 1724
-excerpt: "\"I know I need a website, but what pages should it actually have?\""
+wordCount: 1815
+excerpt: "Choose between a single landing page and separate service, pricing, portfolio and contact pages by mapping customer questions."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Sort actual customer questions
+
+Write the last ten questions you received on separate notes. Group them by service, cost, trust and booking. A group that needs its own photos, eligibility rules or examples may deserve a dedicated page.
+
+---
 
 "I know I need a website, but what pages should it actually have?"
 
@@ -416,8 +421,11 @@ Building an effective business website isn't about having the most pages - it's 
 
 **Focus on quality over quantity**. One well-written service page is better than five mediocre pages. Make every page count by focusing on what your customers actually need to know.
 
-**Ready to start building? Learn about [how websites make money](#) or explore [how much websites cost](#) to plan your next steps.**
+
 
 ---
 
 *This guide was created to help business owners build effective website structures that convert visitors into customers.*
+
+**Read next**  
+[How Much Should a Small Business Website Cost?](/blog/build-and-scale/how-much-should-a-website-cost-small-business)

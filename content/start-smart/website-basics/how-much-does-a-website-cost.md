@@ -1,14 +1,19 @@
 ---
-title: "How Much Does a Website Cost? Complete Pricing Guide for 2026"
+title: "How Much Does a Website Cost in the First Year?"
 slug: "how-much-does-a-website-cost"
 category: "start-smart"
 cluster: "website-basics"
 published: true
-wordCount: 1704
-excerpt: "This is probably the first question every business owner asks, and it's one of the hardest to answer honestly. The internet is full of misleading price ranges — from \"free\" website..."
+wordCount: 1748
+excerpt: "Build a first-year website budget with separate lines for setup, domain renewal, hosting, paid tools and changes after launch."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Compare year one and year two
+
+A hypothetical $600 build, $18 annual domain and $15 monthly hosting total $798 in year one. With unchanged rates and no extra edits, year two costs $198. Check renewal prices before using introductory rates.
+
+---
 
 "How much should I spend on a website?"
 
@@ -418,8 +423,11 @@ Website costs vary dramatically based on your specific needs, timeline, and qual
 
 **Remember**: The cheapest website option is rarely the best business decision, but the most expensive option is often overkill. Focus on value and ROI, not just upfront cost.
 
-**Ready to move forward? Learn about [free vs paid websites](#) or explore [what makes a good website](#) to ensure your investment delivers results.**
+
 
 ---
 
 *This pricing guide was created to help business owners make informed website investment decisions based on realistic 2026 market costs.*
+
+**Read next**  
+[How Much Should a Small Business Website Cost?](/blog/build-and-scale/how-much-should-a-website-cost-small-business)

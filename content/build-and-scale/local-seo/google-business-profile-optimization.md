@@ -1,14 +1,19 @@
 ---
-title: "Google Business Profile Optimization: Complete Setup Guide"
+title: "Google Business Profile Tips for Local Services"
 slug: "google-business-profile-optimization"
 category: "build-and-scale"
 cluster: "local-seo"
 published: true
-wordCount: 2880
-excerpt: "\"We're invisible on Google. How do we fix that?\""
+wordCount: 3095
+excerpt: "Check your Google Business Profile for inaccurate hours, service areas, categories and links that can cost you qualified calls."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Audit the public listing
+
+Open Maps while signed out and check the phone, holiday hours and website link. If you travel to customers and do not serve them at your address, hide the address and list the areas you actually serve.
+
+---
 
 "We're invisible on Google. How do we fix that?"
 
@@ -506,8 +511,11 @@ excerpt: "\"We're invisible on Google. How do we fix that?\""
 
 **Start with the foundation setup, build consistent review generation, and maintain regular content updates.** Your local customers are searching for your services right now—make sure they find you first.
 
-**Ready to dominate local search? Learn about [local SEO content strategies](#) or explore [review generation systems](#) to maximize your Google Business Profile results.**
+
 
 ---
 
 *This comprehensive guide provides proven strategies for optimizing Google Business Profile to dominate local search results and generate consistent customer inquiries.*
+
+**Read next**  
+[Local SEO Mistakes That Cost You Nearby Customers](/blog/build-and-scale/local-seo-mistakes)

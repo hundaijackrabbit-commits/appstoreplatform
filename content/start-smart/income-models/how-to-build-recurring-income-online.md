@@ -1,14 +1,19 @@
 ---
-title: "How to Build Recurring Income Online: Subscription Business Guide"
+title: "How to Build Recurring Income From a Service"
 slug: "how-to-build-recurring-income-online"
 category: "start-smart"
 cluster: "income-models"
 published: true
-wordCount: 3412
-excerpt: "\"I'm tired of the feast or famine cycle. Every month I have to start over finding new customers.\""
+wordCount: 3714
+excerpt: "Turn a repeat customer request into a monthly offer with clear limits, sustainable pricing and a simple cancellation policy."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Set a service limit
+
+For a $150 monthly care plan, include two edits of up to 30 minutes each. Allow another half hour for messages. At full use that leaves $100 per hour before expenses. Agree on extra work in writing.
+
+---
 
 "I'm tired of the feast or famine cycle. Every month I have to start over finding new customers."
 
@@ -570,8 +575,11 @@ excerpt: "\"I'm tired of the feast or famine cycle. Every month I have to start 
 
 **Your expertise and skills can be packaged into recurring income streams starting today.** The question isn't whether you can build recurring income—it's which model you'll choose and how quickly you'll commit to building it systematically.
 
-**Ready to build predictable income? Learn about [online side hustles](#) or explore [building a sustainable business](#) to start creating recurring revenue streams.**
+
 
 ---
 
 *This comprehensive guide provides proven strategies for building sustainable recurring income online based on real business transformations and systematic implementation approaches.*
+
+**Read next**  
+[Freelancing or Building a Service Business?](/blog/start-smart/freelancing-vs-building-a-business)

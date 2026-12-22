@@ -1,14 +1,19 @@
 ---
-title: "27 Online Business Ideas for Beginners That Actually Work in 2026"
+title: "Online Business Ideas for Beginners on a Budget"
 slug: "online-business-ideas-for-beginners"
 category: "start-smart"
 cluster: "starting-online-business"
 published: true
-wordCount: 3795
-excerpt: "\"I want to start an online business, but I have no idea what to actually do.\""
+wordCount: 3978
+excerpt: "Choose a business idea that fits your available hours, startup budget and access to customers. Compare two offers with a simple test."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Choose between two ideas
+
+Give each idea one point for a buyer you can reach this week, one for equipment you already have and one for work you can deliver by Friday. Break a tie by asking both buyers what they paid for last time.
+
+---
 
 "I want to start an online business, but I have no idea what to actually do."
 
@@ -605,8 +610,11 @@ Every successful online business started with someone reading an article just li
 
 Your perfect business idea isn't on this list — it's what you'll create when you take one of these ideas and make it your own through hard work, creativity, and persistence.
 
-**Ready to dive deeper into [how to start an online business](#) or learn about [choosing the right niche](#) for your situation?**
+
 
 ---
 
 *This guide was created to help aspiring entrepreneurs choose online business ideas that match their skills and goals.*
+
+**Read next**  
+[How to Choose a Niche You Can Reach](/blog/start-smart/how-to-choose-a-niche)

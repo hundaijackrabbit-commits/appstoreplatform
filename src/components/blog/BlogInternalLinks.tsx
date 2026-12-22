@@ -19,19 +19,19 @@ interface BlogInternalLinksProps {
 const DEFAULT_LINKS: InternalLink[] = [
   {
     title: "Website Ownership vs Platform Lock-in",
-    href: "/blog/start-smart/ownership-vs-platforms",
+    href: "/blog/start-smart/do-you-own-your-website-on-wix-shopify",
     description: "Understand the difference between owned websites and rental platforms",
     category: "start-smart"
   },
   {
     title: "Cost vs Value: Website Investment Guide", 
-    href: "/blog/build-and-scale/cost-vs-value",
+    href: "/blog/build-and-scale/how-much-should-a-website-cost-small-business",
     description: "Smart budgeting for business websites that drive results",
     category: "build-and-scale"
   },
   {
     title: "Professional Website Builds",
-    href: "/#featured-products",
+    href: "/#pricing",
     description: "Ready-to-deploy websites with code ownership",
     category: "product"
   }

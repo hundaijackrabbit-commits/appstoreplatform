@@ -1,14 +1,19 @@
 ---
-title: "Why Plumbers Need a Website: Trade Business Online Presence"
+title: "Plumber Website Ideas for Calls and Bookings"
 slug: "why-plumbers-need-a-website"
 category: "build-and-scale"
 cluster: "why-need-website"
 published: true
-wordCount: 2758
-excerpt: "\"I'm a plumber, not a computer guy. Why do I need a website when people just call when their pipes burst?\""
+wordCount: 2810
+excerpt: "Make it easy to request urgent plumbing help or schedule routine work. Show service hours, dispatch boundaries and callout terms upfront."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Test the after-hours experience
+
+Open the page at closing time. If calls go to voicemail, state when someone will respond. Give non-urgent customers a form for their area and preferred visit date. Only advertise 24-hour dispatch if staffed.
+
+---
 
 "I'm a plumber, not a computer guy. Why do I need a website when people just call when their pipes burst?"
 
@@ -605,8 +610,11 @@ excerpt: "\"I'm a plumber, not a computer guy. Why do I need a website when peop
 
 **Frank went from $8,000/month to $18,000/month because he stopped thinking like a tradesperson and started thinking like a business owner.**
 
-**Ready to grow your plumbing business? Learn about [website investment planning](#) or discover [local SEO strategies](#) that bring customers to your door.**
+
 
 ---
 
 *This analysis provides plumbing business owners with evidence-based reasons to invest in professional websites for business growth.*
+
+**Read next**  
+[How to Tell Whether Your Website Generates Leads](/blog/build-and-scale/does-a-website-actually-get-leads)

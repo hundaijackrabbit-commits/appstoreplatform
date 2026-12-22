@@ -1,14 +1,19 @@
 ---
-title: "What is Local SEO? Complete Guide for Small Business"
+title: "What Is Local SEO and How Does It Work?"
 slug: "what-is-local-seo"
 category: "build-and-scale"
 cluster: "local-seo"
 published: true
-wordCount: 1560
-excerpt: "Last week, Mike's plumbing company got three emergency calls in one hour. All from the same neighborhood, all found him by searching \"emergency plumber near me.\""
+wordCount: 1646
+excerpt: "Learn how relevance, distance and prominence affect local search. Match one real service to the page your nearby customers need."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Match one query to one page
+
+For “mobile tire change in Calgary,” link to a page that explains where you travel, what wheels you handle and how to request a slot. Avoid creating identical pages for every neighbourhood.
+
+---
 
 Last week, Mike's plumbing company got three emergency calls in one hour. All from the same neighborhood, all found him by searching "emergency plumber near me."
 
@@ -351,7 +356,7 @@ Start with the basics: claim your Google Business Profile, get consistent citati
 
 Your turn.
 
-**Next steps: Learn about [Google Business Profile optimization](#) or discover [how to get more local leads](#) through improved online presence.**
+
 
 ---
 
@@ -360,3 +365,6 @@ Your turn.
 ---
 
 *This guide provides practical local SEO strategies for small business visibility and lead generation.*
+
+**Read next**  
+[Local SEO Mistakes That Cost You Nearby Customers](/blog/build-and-scale/local-seo-mistakes)

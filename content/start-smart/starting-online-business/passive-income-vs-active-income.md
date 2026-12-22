@@ -1,14 +1,19 @@
 ---
-title: "Passive Income vs Active Income: What Every Beginner Needs to Know"
+title: "Passive vs Active Income and How to Compare Them"
 slug: "passive-income-vs-active-income"
 category: "start-smart"
 cluster: "starting-online-business"
 published: true
-wordCount: 2004
-excerpt: "If you've spent any time researching online business, you've seen these promises. And if you're like most people, you've wondered: is passive income actually real, or is it just ma..."
+wordCount: 2106
+excerpt: "Compare income from hourly work and reusable products by factoring in upfront effort, maintenance, delayed sales and risk."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Find the crossover point
+
+Building a course takes 20 hours you could bill at $30. At $15 per sale after fees, you need 40 sales to recover $600 of forgone work. Add future support hours before deciding.
+
+---
 
 "Make money while you sleep!"
 
@@ -413,8 +418,11 @@ Active income gives you immediate cash flow, teaches you valuable skills, and pr
 
 Stop looking for shortcuts to passive income. Start building the active income foundation that will fund your passive income future.
 
-**Ready to start building? Learn about [how to start an online business](#) or explore [specific business ideas](#) that can grow from active to passive income.**
+
 
 ---
 
 *This guide was created to help entrepreneurs understand and strategically develop both active and passive income streams.*
+
+**Read next**  
+[How to Sell Digital Products From Your Website](/blog/start-smart/selling-digital-products-online)
