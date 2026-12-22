@@ -62,7 +62,7 @@ export default function LeadCaptureSuccessPage() {
             </h1>
             <p className="text-xl text-gray-300 leading-relaxed">
               Thank you for your interest in StartOva. We've received your project request 
-              and will be in touch within 4 hours.
+              and will respond by email.
             </p>
           </motion.div>
 
@@ -88,7 +88,7 @@ export default function LeadCaptureSuccessPage() {
                       <h4 className="text-white font-medium mb-1">Project Review</h4>
                       <p className="text-gray-300 text-sm">Our team will review your requirements and prepare a detailed project plan tailored to your needs.</p>
                       <span className="inline-block mt-2 text-green-400 text-xs font-medium bg-green-400/10 px-2 py-1 rounded-full">
-                        Within 4 hours
+                        By email
                       </span>
                     </div>
                   </div>
@@ -109,7 +109,7 @@ export default function LeadCaptureSuccessPage() {
                     </div>
                     <div>
                       <h4 className="text-white font-medium mb-1">Project Start</h4>
-                      <p className="text-gray-300 text-sm">Once approved, we'll begin development immediately and keep you updated throughout the process.</p>
+                      <p className="text-gray-300 text-sm">If you decide to proceed, we’ll agree on the start date and next steps.</p>
                     </div>
                   </div>
                 </div>
@@ -129,9 +129,9 @@ export default function LeadCaptureSuccessPage() {
                 <div className="flex items-start gap-4">
                   <Mail className="w-6 h-6 text-green-400 mt-1 flex-shrink-0" />
                   <div>
-                    <h4 className="text-white font-medium mb-1">Check Your Email</h4>
+                    <h4 className="text-white font-medium mb-1">Your reply</h4>
                     <p className="text-gray-300 text-sm mb-2">
-                      We've sent a confirmation to your email address. If you don't see it, check your spam folder.
+                      We’ll use the address on your request. You haven’t been charged.
                     </p>
                     <p className="text-xs text-gray-400">
                       Questions? Reach us at <span className="text-green-400">support@startova.space</span>

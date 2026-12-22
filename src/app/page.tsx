@@ -1,572 +1,187 @@
 'use client';
 
+import Link from 'next/link';
 import Image from 'next/image';
-import StartovaLottie from '@/components/StartovaLottie';
-import { useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { PRODUCTS } from '@/data/products';
-import {
-  ArrowRight,
-  Award,
-  BadgeCheck,
-  CheckCircle2,
-  ChevronDown,
-  Code2,
-  FileArchive,
-  FileCheck,
-  FolderCode,
-  Globe,
-  Laptop,
-  Mail,
-  Menu,
-  PackageCheck,
-  Rocket,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { ArrowRight, Check, Sparkles, MapPin, Truck, ChevronDown } from 'lucide-react';
+import { track } from '@vercel/analytics';
 
-const navItems = [
-  { label: 'How It Works', target: 'how-it-works' },
-  { label: 'What You Get', target: 'what-you-get' },
-  { label: 'Pricing', target: 'pricing' },
-  { label: 'FAQ', target: 'faq' },
+const plans = [
+  { name: 'One page', price: '299', use: 'You sell one main service and want calls or estimates.',
+    features: ['One mobile-friendly page in your branding', 'Service area, photos and contact form', 'Launch and project files'], image: 'landing' },
+  { name: 'Business website', price: '799', use: 'Customers need to compare services or see past work before they call.',
+    features: ['Up to five pages', 'Room for service details and project galleries', 'Contact form, launch and project files'], image: 'business' },
+  { name: 'Store or custom site', price: '1,499', use: 'Customers need to order, pay or follow a custom process online.',
+    features: ['A scope based on your buying process', 'Checkout and integrations priced by requirement', 'Launch and project files'], image: 'store' },
 ];
 
-const trustStrip = [
-  'Transparent pricing',
-  'Code handoff',
-  'Live deployment',
-  'Commercial use',
-  'Fast turnaround',
-];
-
-const problemBullets = [
-  { label: 'No forced builder subscription', Icon: ShieldCheck },
-  { label: 'No platform lock-in', Icon: PackageCheck },
-  { label: 'Full project handoff', Icon: FolderCode },
-  { label: 'Built for long-term control', Icon: BadgeCheck },
-];
-
-const processSteps = [
-  {
-    title: 'Choose your website type',
-    body: 'Landing page, business site, store, or startup-style site.',
-    Icon: Laptop,
-  },
-  {
-    title: 'We customize and build it',
-    body: 'We tailor the site to your brand, content, and goals.',
-    Icon: Sparkles,
-  },
-  {
-    title: 'We launch it live',
-    body: 'Your site is deployed and ready to share.',
-    Icon: Rocket,
-  },
-  {
-    title: 'You receive the handoff',
-    body: 'You get the source code, files, and basic instructions.',
-    Icon: FileCheck,
-  },
-];
-
-const deliverables = [
-  'A live published website',
-  'Full source code',
-  'Downloadable project files',
-  'Basic handoff instructions',
-  'Branded design implementation',
-  'Commercial use rights',
-];
-
-const handoffItems = [
-  { label: 'Live Site', Icon: Globe },
-  { label: 'Source Code', Icon: Code2 },
-  { label: 'Project Files', Icon: FileArchive },
-  { label: 'Handoff Notes', Icon: FileCheck },
-];
-
-const exampleCards = [
-  {
-    title: 'Landing Page',
-    description: 'A clean one-page site for offers, launches, personal brands, or lead generation.',
-    image: '/images/example-landing.webp',
-  },
-  {
-    title: 'Business Website',
-    description: 'A polished multi-page site for service businesses, local companies, or professional brands.',
-    image: '/images/example-business.webp',
-  },
-  {
-    title: 'Store or Product Site',
-    description: 'A product-focused website built for selling, showcasing, or launching online.',
-    image: '/images/example-store.webp',
-  },
-];
-
-const goodFitItems = [
-  'want a website built for you',
-  'prefer a one-time build over another subscription',
-  'want the files and code handed over',
-  'need a clean, professional site fast',
-  'care about long-term flexibility',
-];
-
-const startovaComparison = [
-  'a website built for you',
-  'source code and project files',
-  'freedom from builder lock-in',
-  'a one-time build model',
-  'more flexibility long term',
-];
-
-const builderComparison = [
-  'a DIY setup',
-  'regular visual self-editing',
-  'an all-in-one platform account',
-  'convenience over ownership',
-  'a builder-managed experience',
-];
-
-const trustBlocks = [
-  {
-    title: 'Clear deliverables',
-    body: 'You know what you are getting before the build starts.',
-  },
-  {
-    title: 'Real handoff',
-    body: 'Your website is delivered with the files and code it was built from.',
-  },
-  {
-    title: 'Built for long-term use',
-    body: 'The goal is not just to launch your site. It is to give you something you can keep.',
-  },
+const examples = [
+  { name: 'Mobile detailer', brand: 'Foothill Detailing', area: 'Calgary & Airdrie', title: 'A clean car without the drive across town.',
+    copy: 'We bring water and power to your driveway. Choose an interior reset or a full detail.', action: 'Get a detailing quote', prompt: 'Vehicle size · Neighbourhood · Service' },
+  { name: 'Food truck', brand: 'Lunch Break Kitchen', area: 'Calgary events', title: 'Bring the lunch rush to your office.',
+    copy: 'Hot sandwiches and sides for team lunches and private events. We roll up, cook and serve on site.', action: 'Check an event date', prompt: 'Event date · Location · Guest count' },
+  { name: 'Contractor', brand: 'Aspen Fence Co.', area: 'Calgary & Cochrane', title: 'A new fence before the dog finds the gap.',
+    copy: 'From a leaning gate to a full cedar fence, we handle removal, installation and cleanup.', action: 'Request an estimate', prompt: 'Fence length · Material · Postal code' },
 ];
 
 const faqs = [
-  {
-    question: 'Do I really own the website?',
-    answer: 'Yes. You receive the source code and project files for the completed website deliverable, along with the live deployment setup.',
-  },
-  {
-    question: 'Do I need to pay a monthly subscription?',
-    answer: 'Not to StartOva for ownership of the website itself. You may still have optional third-party costs such as a domain, hosting, email, or tools depending on your setup.',
-  },
-  {
-    question: 'Can you launch the website for me?',
-    answer: 'Yes. StartOva can deploy the website live as part of the delivery process so it is ready to share.',
-  },
-  {
-    question: 'Can I use my own domain?',
-    answer: 'Yes. If you already have a domain, it can usually be connected during setup.',
-  },
-  {
-    question: 'Can I edit the site later?',
-    answer: 'Yes, but the editing experience depends on how the site is built. StartOva is best for people who value ownership and flexibility over a fully visual builder-style editor.',
-  },
-  {
-    question: 'How fast can my site be ready?',
-    answer: 'Timing depends on scope and how ready your content is. Smaller sites can usually move much faster than larger custom builds.',
-  },
+  ['What do I need to send?', 'Start with what you sell, where you work and how customers reach you. Before the build, gather your logo if you have one, photos you have permission to use and the wording you want on the site. Ask us to price writing or branding separately if you need help.'],
+  ['What costs extra?', 'Domain renewals, hosting, email and paid services can carry separate fees. Extra pages, copywriting, integrations and ongoing changes are quoted separately. Ask for both the launch cost and the renewal costs before deciding.'],
+  ['How long will it take?', 'Allow roughly 3–5 business days for a single page once your content is ready. Larger sites depend on the features and feedback involved. Your quote will cover timing and revisions.'],
+  ['Can I keep my domain and edit the site later?', 'We can usually connect an existing domain. You keep your project files and can hire another developer for edits. If you need a visual editor for frequent updates, mention it in your request so we can discuss the options.'],
+  ['Will this bring me customers?', 'A website gives people who find you through referrals, search or social media a place to check your work and get in touch. It cannot guarantee visitors or sales. Start by putting the link wherever customers already look for you.'],
 ];
 
-function getProductById(id: string) {
-  return PRODUCTS.find((product) => product.id === id) || PRODUCTS[0];
-}
+const primary = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-300 px-5 py-3 font-semibold text-slate-950 hover:bg-emerald-200 disabled:opacity-60';
+const wrap = 'mx-auto max-w-6xl px-5 sm:px-8';
+const eyebrow = 'mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300';
+const heading = 'text-3xl font-semibold tracking-tight sm:text-4xl';
+const field = 'mt-2 w-full rounded-xl border border-white/20 bg-[#0b101d] px-4 py-3 text-base text-white focus:outline-emerald-300';
 
 export default function HomePage() {
-  const router = useRouter();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [sample, setSample] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const [plan, setPlan] = useState('Help me choose');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const demo = examples[sample];
 
-  const landingProduct = useMemo(() => getProductById('modern-landing'), []);
-  const businessProduct = useMemo(() => getProductById('portfolio-pro'), []);
-  const storeProduct = useMemo(() => getProductById('ecommerce-store'), []);
+  function quote(source: string, choice?: string) {
+    if (choice) setPlan(choice);
+    if (status === 'sent') setStatus('idle');
+    track('Quote opened', { source, plan: choice || plan });
+  }
 
-  const pricingPlans = [
-    {
-      title: 'Starter Landing Page',
-      product: landingProduct,
-      intro: 'For launches, offers, personal brands, and simple businesses.',
-      items: ['1 page', 'mobile responsive design', 'branded customization', 'contact or inquiry section', 'live deployment', 'source code and file handoff'],
-      priceLabel: 'Starting at $299',
-      cta: 'Get Started',
-    },
-    {
-      title: 'Business Website',
-      product: businessProduct,
-      intro: 'For businesses that need a stronger and more complete online presence.',
-      items: ['up to 5 pages', 'branded design customization', 'contact form', 'mobile optimization', 'live deployment', 'source code and file handoff'],
-      priceLabel: 'Starting at $799',
-      cta: 'Get Started',
-      featured: true,
-    },
-    {
-      title: 'Store or Startup Site',
-      product: storeProduct,
-      intro: 'For advanced sites with more functionality or custom requirements.',
-      items: ['larger project scope', 'more advanced features', 'conversion-focused structure', 'custom review before build', 'deployment and handoff'],
-      priceLabel: 'Starting at $1,499+',
-      cta: 'Request a Quote',
-    },
-  ];
-
-  const scrollTo = (id: string) => {
-    setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const goToProduct = (id: string) => {
-    router.push(`/product/${id}`);
-  };
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === 'sending') return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setStatus('sending');
+    track('Quote submitted', { plan });
+    try {
+      const result = await fetch('/api/lead-capture', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, plan, projectType: 'homepage' }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!result.ok || !(await result.json()).success) throw new Error();
+      form.reset();
+      setStatus('sent');
+      track('Quote accepted', { plan });
+    } catch {
+      setStatus('failed');
+      track('Quote failed', { plan });
+    }
+  }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#080912] text-white">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080912]/88 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-6">
-          <button onClick={() => scrollTo('top')} className="flex items-center gap-2 text-left" aria-label="Go to StartOva homepage top">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400/12 ring-1 ring-emerald-300/20">
-              <Sparkles className="h-5 w-5 text-emerald-300" />
-            </span>
-            <span className="text-xl font-bold tracking-tight">StartOva</span>
-          </button>
-
-          <nav className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) => (
-              <button key={item.target} onClick={() => scrollTo(item.target)} className="rounded-xl px-4 py-2 text-sm text-white/75 transition hover:bg-white/10 hover:text-white">
-                {item.label}
-              </button>
-            ))}
-            <button onClick={() => router.push('/blog')} className="rounded-xl px-4 py-2 text-sm text-white/75 transition hover:bg-white/10 hover:text-white">
-              Blog
-            </button>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Button onClick={() => scrollTo('pricing')} className="hidden rounded-xl bg-emerald-400 px-4 font-semibold text-black hover:bg-emerald-300 sm:inline-flex">
-              Get My Website
-            </Button>
-            <button onClick={() => setMobileOpen((value) => !value)} className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 md:hidden" aria-label="Open navigation menu">
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+    <div id="top" className="bg-[#080912] text-white [&_section]:scroll-mt-20">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080912]/95 backdrop-blur">
+        <nav className={wrap + ' flex items-center justify-between gap-3 py-3'}>
+          <a href="#top" className="flex items-center gap-2 text-xl font-bold"><Sparkles className="text-emerald-300" />StartOva</a>
+          <div className="hidden gap-6 text-sm text-slate-300 md:flex">
+            <a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#how-it-works">How it works</a><a href="#faq">FAQ</a><Link href="/blog">Blog</Link>
           </div>
+          <a className="rounded-lg border border-emerald-300/50 px-3 py-2 text-sm text-emerald-200" href="#contact" onClick={() => quote('header')}>Get a quote</a>
+        </nav>
+      </header>
+      <main>
+        <div className="bg-[radial-gradient(ellipse_at_top_left,#0c302d,transparent_60%)]">
+          <section className={wrap + ' grid items-center gap-10 py-12 lg:grid-cols-[1.12fr_1fr] lg:py-20'}>
+            <div id="who-this-is-for">
+              <p className={eyebrow}>Small business websites · From US$299</p>
+              <h1 className="text-4xl font-semibold leading-[1.06] tracking-tight sm:text-6xl">Turn referrals into <span className="text-emerald-300">quote requests.</span></h1>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">We build and launch a website that shows your work, says where you serve and makes it easy to request a quote from a phone.</p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <a className={primary} href="#contact" onClick={() => quote('hero')}>Get my website quote <ArrowRight size={18}/></a>
+                <a className="underline underline-offset-4" href="#pricing" onClick={() => track('Pricing opened')}>Compare prices</a>
+              </div>
+              <p className="mt-4 text-sm text-slate-400">No payment to ask. You keep the files after launch.</p>
+            </div>
+            <div id="examples" className="min-w-0 scroll-mt-24">
+              <p className="mb-3 text-sm text-slate-300">Try a sample homepage</p>
+              <div className="mb-3 flex flex-wrap gap-2">
+                {examples.map((item,i) => <button type="button" key={item.name} aria-pressed={i===sample}
+                  onClick={() => { setSample(i); setExpanded(false); track('Example viewed', { industry: item.name }); }}
+                  className="rounded-full border border-white/20 px-3 py-2 text-xs aria-pressed:border-emerald-300 aria-pressed:text-emerald-300">{item.name}</button>)}
+              </div>
+              <div className="rounded-3xl bg-[#f7f4e8] p-6 text-[#103a38] shadow-2xl sm:p-8" aria-live="polite">
+                <div className="flex items-center gap-2 border-b border-black/15 pb-4 font-bold"><Truck size={22} />{demo.brand}</div>
+                <p className="mt-6 flex items-center gap-1 text-xs font-semibold uppercase tracking-wider"><MapPin size={15}/>{demo.area}</p>
+                <p className="my-3 font-serif text-3xl leading-tight sm:text-4xl">{demo.title}</p>
+                <p className="mb-5 leading-6">{demo.copy}</p>
+                <button className="rounded-full bg-[#103a38] px-5 py-3 text-sm font-semibold text-white" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{demo.action} →</button>
+                {expanded && <p className="mt-4 text-sm">A short form would ask for these details.<br/><strong>{demo.prompt}</strong></p>}
+              </div>
+              <p className="mt-3 text-xs text-slate-400">Fictional business examples. The buttons demonstrate a customer inquiry.</p>
+            </div>
+          </section>
         </div>
 
-        {mobileOpen ? (
-          <div className="border-t border-white/10 bg-[#080912] px-4 py-4 md:hidden">
-            <div className="grid gap-2">
-              {navItems.map((item) => (
-                <button key={item.target} onClick={() => scrollTo(item.target)} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-white/85">
-                  {item.label}
-                </button>
-              ))}
-              <button onClick={() => router.push('/blog')} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-white/85">
-                Blog
-              </button>
-              <Button onClick={() => scrollTo('pricing')} className="mt-2 rounded-xl bg-emerald-400 font-semibold text-black hover:bg-emerald-300">
-                Get My Website
-              </Button>
-            </div>
+        <section id="pricing" className={wrap + ' py-14'}>
+          <p className={eyebrow}>One-time build prices in USD</p>
+          <h2 className={heading}>How much website do you need?</h2>
+          <p className="mt-4 max-w-2xl leading-7 text-slate-300">If most people ask the same three questions before hiring you, start with one page. Add pages when different customers need different answers.</p>
+          <div className="mt-8 grid gap-5 lg:grid-cols-3" id="categories">
+            {plans.map((item,i) => <article key={item.name} className="flex flex-col rounded-3xl border border-white/15 bg-white/[0.04] p-5">
+              <Image src={'/images/example-' + item.image + '.webp'} alt={item.name + ' design example'} width={800} height={520} className="mb-5 aspect-[1.7] w-full rounded-xl object-cover object-top"/>
+              <h3 className="text-xl font-semibold">{item.name}</h3>
+              <p className="my-3 text-3xl font-semibold text-emerald-200"><span className="text-sm">From </span>${item.price}</p>
+              <p className="text-slate-300">{item.use}</p>
+              <ul className="my-6 space-y-3 text-sm text-slate-300">{item.features.map(feature => <li className="flex gap-2" key={feature}><Check className="shrink-0 text-emerald-300" size={18}/>{feature}</li>)}</ul>
+              <a className={primary + ' mt-auto'} href="#contact" onClick={() => quote('package', item.name)}>Request a quote</a>
+              {i===0 && <Link href="/product/modern-landing" className="mt-4 text-center text-sm underline" onClick={() => track('Starter details opened')}>View add-ons and order online</Link>}
+            </article>)}
           </div>
-        ) : null}
-      </header>
-
-      <main id="top">
-        <section className="relative border-b border-white/10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(52,211,153,0.16),transparent_32%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.13),transparent_30%)]" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-[1fr_0.92fr] md:px-6 md:py-20 lg:py-24">
-            <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-sm font-medium text-emerald-200">
-                <ShieldCheck className="h-4 w-4" />
-                Websites built for real handoff
-              </div>
-              <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-7xl">
-                Get a professional website built — and actually own it.
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">
-                StartOva delivers your live website, source code, project files, and handoff instructions in one clear package. Built for founders, creators, and small businesses that want long-term flexibility.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button onClick={() => scrollTo('pricing')} className="h-14 rounded-xl bg-emerald-400 px-7 text-base font-bold text-black hover:bg-emerald-300">
-                  Get My Website
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button onClick={() => scrollTo('what-you-get')} variant="outline" className="h-14 rounded-xl border-white/15 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/10">
-                  See What You Get
-                </Button>
-              </div>
-              <div className="mt-7 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-                {trustStrip.map((item) => (
-                  <div key={item} className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white/75">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="absolute inset-0 rounded-[2rem] bg-emerald-400/12 blur-3xl" />
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#101522] p-4 shadow-2xl sm:p-6">
-                <StartovaLottie
-                  src="/lottie/startova-hero-project.lottie"
-                  className="mx-auto aspect-[1.25/1] w-full max-w-[620px]"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 md:grid-cols-[0.95fr_1fr] md:px-6" id="problem">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">The problem</p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Launching fast is useful. Getting stuck later is not.</h2>
-            <p className="mt-5 text-lg leading-8 text-white/65">Website builders can be convenient, but they often come with tradeoffs: recurring fees, limited flexibility, and dependence on a platform you do not control.</p>
-            <p className="mt-4 text-lg leading-8 text-white/65">StartOva creates your site, launches it live, and hands it over properly so you can keep it, use it, and build on it without relying on a builder account just to stay online.</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {problemBullets.map((item) => (
-              <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <item.Icon className="mb-4 h-7 w-7 text-emerald-300" />
-                <p className="font-semibold text-white">{item.label}</p>
-              </div>
-            ))}
-          </div>
+          <p className="mt-5 text-sm leading-6 text-slate-400">No ongoing StartOva subscription required. Domain registration, hosting, paid tools and future edits can cost extra. We’ll outline those costs in your quote.</p>
         </section>
 
         <section id="how-it-works" className="border-y border-white/10 bg-white/[0.025]">
-          <div className="mx-auto max-w-7xl px-4 py-16 md:px-6">
-            <div className="mb-10 max-w-3xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Process</p>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How StartOva works</h2>
-              <p className="mt-4 text-lg text-white/65">A simple process designed to get your website live quickly with a real handoff at the end.</p>
-            </div>
-            <div className="grid gap-5 md:grid-cols-4">
-              {processSteps.map((step, index) => (
-                <div key={step.title} className="rounded-2xl border border-white/10 bg-[#0d111d] p-5">
-                  <div className="mb-5 flex items-center justify-between">
-                    <step.Icon className="h-7 w-7 text-emerald-300" />
-                    <span className="text-sm font-bold text-white/35">0{index + 1}</span>
-                  </div>
-                  <h3 className="font-semibold text-white">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-white/60">{step.body}</p>
-                </div>
-              ))}
+          <div className={wrap + ' py-14'}>
+            <p className={eyebrow}>How it works</p>
+            <h2 className={heading}>From your first email to a link you can share</h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-3">
+              <div id="problem"><h3 className="text-xl font-semibold">01 · Tell us about a typical job</h3>
+                <p className="mt-3 leading-7 text-slate-300">What does someone ask before they book? Send a few sentences or your current social page. We’ll suggest a scope, price and timeline by email.</p></div>
+              <div id="trust"><h3 className="text-xl font-semibold">02 · Review the site</h3>
+                <p className="mt-3 leading-7 text-slate-300">Once you approve the scope, we use your photos, wording and brand to build the site. Review the pages on your phone and check the contact details before launch.</p></div>
+              <div id="what-you-get"><h3 className="text-xl font-semibold">03 · Launch and keep the files</h3>
+                <p className="mt-3 leading-7 text-slate-300">We publish your website and provide the source code, files, commercial use rights and setup notes. You can take them to another developer for future work.</p></div>
             </div>
           </div>
         </section>
-
-        <section id="what-you-get" className="mx-auto grid max-w-7xl gap-8 px-4 py-16 md:grid-cols-[1fr_0.9fr] md:px-6">
+        <section id="faq" className={wrap + ' py-14'}>
+          <p className={eyebrow}>Before you decide</p>
+          <h2 id="comparison" className={heading}>Questions about the build</h2>
+          <div className="mt-6 divide-y divide-white/15">{faqs.map(([q,a]) =>
+            <details key={q} className="group py-5">
+              <summary className="flex cursor-pointer list-none justify-between gap-4 font-medium">{q}<ChevronDown className="shrink-0 text-emerald-300 group-open:rotate-180" /></summary>
+              <p className="mt-3 max-w-3xl leading-7 text-slate-300">{a}</p>
+            </details>)}</div>
+        </section>
+        <section id="contact" className={wrap + ' grid gap-8 pb-16 lg:grid-cols-2'}>
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Delivery package</p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What you receive on delivery</h2>
-            <p className="mt-4 max-w-3xl text-lg leading-8 text-white/65">Every StartOva project is built to be handed over properly, not trapped inside a platform account.</p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {deliverables.map((item) => (
-                <div key={item} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4 text-white/80">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
-                  {item}
-                </div>
-              ))}
-            </div>
-            <p className="mt-6 text-sm leading-6 text-white/50">Need more than the essentials? Extra pages, copywriting assistance, logo or branding support, integrations, maintenance, and rush delivery can be scoped separately.</p>
+            <p className={eyebrow}>Request a website quote</p>
+            <h2 className={heading}>What should a customer do on your site?</h2>
+            <p className="my-5 leading-7 text-slate-300">Tell us what you do and whether you want calls, bookings or orders. We’ll email you a recommended scope, estimated cost and timeline. You decide whether to go ahead.</p>
+            <a href="mailto:support@startova.space" onClick={() => track('Email link opened')} className="text-emerald-300 underline">support@startova.space</a>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-white/45">Your handoff</p>
-            {handoffItems.map((item) => (
-              <div key={item.label} className="mb-4 flex items-center gap-4 rounded-2xl bg-[#0c101a] p-4 last:mb-0">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-300/10"><item.Icon className="h-5 w-5 text-emerald-300" /></span>
-                <span className="font-semibold text-white">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="border-y border-white/10 bg-white/[0.025]" id="who-this-is-for">
-          <div className="mx-auto max-w-7xl px-4 py-16 md:px-6">
-            <div className="mb-10 max-w-3xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Fit</p>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Built for people who want more control over their website</h2>
-              <p className="mt-4 text-lg leading-8 text-white/65">StartOva is a strong fit for founders, creators, and small businesses that want a professional web presence without being tied to a builder long term.</p>
-            </div>
-            <div className="grid gap-5 md:grid-cols-2">
-              <div className="rounded-3xl border border-emerald-300/15 bg-emerald-300/5 p-6">
-                <h3 className="mb-5 text-xl font-bold">Good fit if you...</h3>
-                {goodFitItems.map((item) => (
-                  <p key={item} className="mb-3 flex gap-3 text-white/75 last:mb-0"><CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" />{item}</p>
-                ))}
-              </div>
-              <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-                <h3 className="mb-4 text-xl font-bold">Not the best fit for everyone</h3>
-                <p className="leading-8 text-white/65">If you want to visually edit every part of your site yourself on a regular basis, a traditional website builder may be a better fit. StartOva is best for people who want a finished website with real ownership and flexibility.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="examples" className="mx-auto max-w-7xl px-4 py-16 md:px-6">
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Examples</p>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">See what a finished StartOva website can look like</h2>
-              <p className="mt-4 max-w-3xl text-lg text-white/65">Browse examples of the kinds of sites StartOva can create and customize for different business needs.</p>
-            </div>
-            <Button onClick={() => scrollTo('pricing')} variant="outline" className="rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10">See Example Websites</Button>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {exampleCards.map((card) => (
-              <div key={card.title} className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]">
-                <Image src={card.image} alt={`${card.title} example website preview`} width={800} height={520} loading="lazy" className="h-auto w-full" />
-                <div className="p-5">
-                  <p className="mb-2 text-sm font-semibold text-emerald-300">{card.title}</p>
-                  <p className="leading-7 text-white/65">{card.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="pricing" className="border-y border-white/10 bg-white/[0.025]">
-          <div className="mx-auto max-w-7xl px-4 py-16 md:px-6">
-            <div className="mb-10 max-w-3xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Pricing</p>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Simple pricing</h2>
-              <p className="mt-4 text-lg text-white/65">Choose the website type that fits your goals, scope, and stage.</p>
-              <p className="mt-3 inline-flex rounded-full border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-sm font-medium text-emerald-200">
-                Founding client discounts may be available for selected projects while StartOva expands its portfolio.
-              </p>
-            </div>
-            <div className="grid gap-5 lg:grid-cols-3">
-              {pricingPlans.map((plan) => (
-                <Card key={plan.title} className={`flex h-full flex-col border-white/10 bg-[#0d111d] text-white ${plan.featured ? 'ring-2 ring-emerald-300/50' : ''}`}>
-                  <CardHeader>
-                    {plan.featured ? <p className="mb-2 text-sm font-semibold text-emerald-300">Most flexible</p> : null}
-                    <CardTitle className="text-2xl">{plan.title}</CardTitle>
-                    <CardDescription className="text-white/60">{plan.intro}</CardDescription>
-                    <p className="pt-4 text-3xl font-bold text-white">{plan.priceLabel}</p>
-                  </CardHeader>
-                  <CardFooter className="mt-auto flex flex-col items-stretch gap-5">
-                    <div className="grid gap-3 text-sm text-white/70">
-                      {plan.items.map((item) => (<p key={item} className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />{item}</p>))}
-                    </div>
-                    <Button onClick={() => plan.product ? goToProduct(plan.product.id) : scrollTo('contact')} className="rounded-xl bg-emerald-400 font-bold text-black hover:bg-emerald-300">{plan.cta}</Button>
-                  </CardFooter>
-                </Card>
-              ))}
-            </div>
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <p className="font-semibold text-white">Optional add-ons</p>
-              <p className="mt-2 text-sm leading-6 text-white/55">
-                Extra pages, copywriting assistance, branding support, third-party integrations, ongoing edits, maintenance, and rush delivery can be scoped separately.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="comparison" className="mx-auto grid max-w-7xl gap-5 px-4 py-16 md:grid-cols-2 md:px-6">
-          <div className="md:col-span-2">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Comparison</p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Why choose StartOva instead of a website builder?</h2>
-            <p className="mt-4 max-w-3xl text-lg text-white/65">Both options can work. The difference is what you value more: convenience inside a platform, or ownership and flexibility outside one.</p>
-          </div>
-          <div className="rounded-3xl border border-emerald-300/15 bg-emerald-300/5 p-6">
-            <h3 className="mb-4 text-xl font-bold">StartOva is best if you want...</h3>
-            {startovaComparison.map((item) => (<p key={item} className="mb-3 flex gap-3 text-white/75 last:mb-0"><CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" />{item}</p>))}
-          </div>
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-            <h3 className="mb-4 text-xl font-bold">A traditional builder is best if you want...</h3>
-            {builderComparison.map((item) => (<p key={item} className="mb-3 flex gap-3 text-white/65 last:mb-0"><CheckCircle2 className="h-5 w-5 shrink-0 text-white/35" />{item}</p>))}
-          </div>
-        </section>
-
-        <section id="trust" className="border-y border-white/10 bg-white/[0.025]">
-          <div className="mx-auto max-w-7xl px-4 py-16 md:px-6">
-            <div className="mb-10 max-w-3xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Trust</p>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Built to feel clear, simple, and worth owning</h2>
-            </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              {trustBlocks.map((block) => (
-                <div key={block.title} className="rounded-3xl border border-white/10 bg-[#0d111d] p-6">
-                  <Award className="mb-4 h-7 w-7 text-emerald-300" />
-                  <h3 className="font-bold text-white">{block.title}</h3>
-                  <p className="mt-3 leading-7 text-white/60">{block.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="mx-auto max-w-4xl px-4 py-16 md:px-6">
-          <div className="mb-10 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">FAQ</p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Frequently asked questions</h2>
-          </div>
-          <div className="grid gap-3">
-            {faqs.map((faq, index) => (
-              <div key={faq.question} className="rounded-2xl border border-white/10 bg-white/[0.04]">
-                <button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold">
-                  {faq.question}
-                  <ChevronDown className={`h-5 w-5 shrink-0 text-white/45 transition ${openFaq === index ? 'rotate-180' : ''}`} />
-                </button>
-                {openFaq === index ? <p className="px-5 pb-5 leading-7 text-white/65">{faq.answer}</p> : null}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="border-y border-white/10 bg-emerald-400 text-black">
-          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 md:flex-row md:items-center md:px-6">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Stop renting your website. Start building something you keep.</h2>
-              <p className="mt-3 max-w-2xl text-black/70">If you want a professional website with a clear process, real handoff, and long-term flexibility, StartOva is built for you.</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button onClick={() => scrollTo('pricing')} className="rounded-xl bg-black px-6 font-bold text-white hover:bg-black/85">Get My Website</Button>
-              <Button onClick={() => scrollTo('contact')} variant="outline" className="rounded-xl border-black/20 bg-transparent px-6 font-bold text-black hover:bg-black/5">Ask a Question</Button>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="mx-auto grid max-w-7xl gap-8 px-4 py-16 md:grid-cols-[0.9fr_1.1fr] md:px-6">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Contact</p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Tell us about your website</h2>
-            <p className="mt-4 text-lg leading-8 text-white/65">Share a few details and StartOva can recommend the best fit based on your goals, timeline, and scope.</p>
-            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <p className="mb-2 font-semibold">Prefer email?</p>
-              <a className="inline-flex items-center gap-2 text-emerald-300 hover:text-emerald-200" href="mailto:support@startova.space"><Mail className="h-4 w-4" /> support@startova.space</a>
-            </div>
-          </div>
-          <form className="grid gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5" action="mailto:support@startova.space" method="post" encType="text/plain">
-            <label className="grid gap-2 text-sm font-medium text-white/75">Name<input name="name" type="text" className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none focus:border-emerald-300" /></label>
-            <label className="grid gap-2 text-sm font-medium text-white/75">Email<input name="email" type="email" className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none focus:border-emerald-300" /></label>
-            <label className="grid gap-2 text-sm font-medium text-white/75">Business or brand name<input name="business" type="text" className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none focus:border-emerald-300" /></label>
-            <label className="grid gap-2 text-sm font-medium text-white/75">What type of website do you need?<select name="websiteType" className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none focus:border-emerald-300"><option>Landing page</option><option>Business website</option><option>Store or product site</option><option>Startup or custom site</option></select></label>
-            <label className="grid gap-2 text-sm font-medium text-white/75">Anything else we should know?<textarea name="notes" rows={5} className="rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none focus:border-emerald-300" /></label>
-            <Button type="submit" className="rounded-xl bg-emerald-400 font-bold text-black hover:bg-emerald-300">Get My Project Plan</Button>
-          </form>
+          {status === 'sent' ? <div role="status" className="rounded-3xl border border-emerald-300/30 bg-emerald-300/10 p-6">
+            <h3 className="text-xl font-semibold">Thanks, your request was sent.</h3><p className="mt-2">We’ll reply to the email you provided. No payment has been taken.</p>
+          </div> : <form method="post" onSubmit={submit} className="grid gap-5 rounded-3xl border border-white/15 bg-white/5 p-6 text-sm">
+            <input type="text" name="fax" hidden tabIndex={-1} autoComplete="off" />
+            <label>Your name<input className={field} required autoComplete="name" name="name" maxLength={100}/></label>
+            <label>Email address<input className={field} required autoComplete="email" type="email" name="email" maxLength={254}/></label>
+            <label>Which website are you considering?<select className={field} value={plan} onChange={e => setPlan(e.target.value)}>
+              <option>Help me choose</option>{plans.map(item => <option key={item.name}>{item.name}</option>)}
+            </select></label>
+            <label>What do you need?<textarea className={field} required name="message" rows={4} maxLength={2500} placeholder="I run a mobile detailing service in Calgary. I want customers to request quotes while I’m on a job."/></label>
+            {status === 'failed' && <p role="alert" className="text-amber-200">We couldn’t confirm delivery. Check your details and retry, or email support@startova.space directly.</p>}
+            <button className={primary} disabled={status==='sending'}>{status==='sending' ? 'Sending…' : 'Request my quote'}</button>
+            <p className="text-xs text-slate-400">No card required. We use your details to respond to your request. <Link href="/privacy-policy" className="underline">Privacy policy</Link></p>
+          </form>}
         </section>
       </main>
-
-      <footer className="border-t border-white/10 px-4 py-8 md:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 md:flex-row md:items-center">
-          <div>
-            <p className="text-xl font-bold">StartOva</p>
-            <p className="mt-2 text-sm text-white/50">Websites built for ownership, not lock-in.</p>
-          </div>
-          <div className="flex flex-wrap gap-4 text-sm text-white/55">
-            <button onClick={() => scrollTo('how-it-works')} className="hover:text-white">How It Works</button>
-            <button onClick={() => scrollTo('pricing')} className="hover:text-white">Pricing</button>
-            <button onClick={() => scrollTo('faq')} className="hover:text-white">FAQ</button>
-            <button onClick={() => scrollTo('contact')} className="hover:text-white">Contact</button>
-            <button onClick={() => router.push('/blog')} className="hover:text-white">Blog</button>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -18,8 +18,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Own your website with full source code, GitHub access, and commercial rights. 
-              No subscriptions. No platform lock-in. Build your business on your terms.
+              Websites for small businesses. We handle the build and launch, and you keep the files.
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Globe className="w-4 h-4" />
@@ -58,22 +57,22 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">Products</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
                   Landing Pages
                 </Link>
               </li>
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
-                  SaaS Tools
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                  Startup Sites
                 </Link>
               </li>
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
                   E-commerce
                 </Link>
               </li>
               <li>
-                <Link href="/#categories" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
+                <Link href="/#pricing" className="text-gray-400 hover:text-green-400 transition-colors text-sm">
                   Business Sites
                 </Link>
               </li>
@@ -120,9 +119,7 @@ export default function Footer() {
         {/* Bottom Note */}
         <div className="border-t border-white/10 mt-6 pt-6 text-center">
           <p className="text-xs text-gray-500 leading-relaxed max-w-3xl mx-auto">
-            StartOva helps entrepreneurs and small business owners own their websites, source code, and digital business assets. 
-            Unlike hosted website builders and subscription store platforms, StartOva focuses on real project handoff, 
-            GitHub-ready delivery, ZIP access, and live deployment so users can launch with more control and less long-term platform dependency.
+            Prices are in US dollars. Third-party hosting, domains and paid tools may carry separate fees.
           </p>
         </div>
       </div>

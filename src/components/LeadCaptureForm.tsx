@@ -199,7 +199,7 @@ export default function LeadCaptureForm({ product, selectedAddons, totalPrice, o
           </Button>
 
           <p className="text-xs text-gray-500 text-center leading-relaxed">
-            We'll review your request and get back to you within 4 hours with a detailed project plan.
+            We’ll email you a scope, timeline and estimate. Requesting a quote doesn’t start a paid order.
           </p>
         </form>
       </CardContent>
