@@ -25,12 +25,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = getCategoryTitle(category);
+  const title = category === 'start-smart' ? 'Starting an Online Business and Choosing a Website' : 'Local SEO, Website Costs and Lead Generation';
   const description = getCategoryDescription(category);
 
   return {
     title,
     description,
+    openGraph: { title, description, url: `https://startova.space/blog/${category}`, type: 'website' },
+    twitter: { card: 'summary', title, description },
     alternates: {
       canonical: `https://startova.space/blog/${category}`,
     },
@@ -54,8 +56,8 @@ function getOppositeCategory(category: BlogCategory): BlogCategory {
 
 function getCategoryDescription(category: BlogCategory) {
   return category === 'start-smart'
-    ? 'Beginner-friendly guides for starting online with clarity.'
-    : 'Practical growth content for small business owners and service businesses.';
+    ? 'Test your business idea, choose a domain and compare what you can keep when you change website providers.'
+    : 'Compare website quotes, improve your Google Business Profile and track which inquiries turn into paying customers.';
 }
 
 export default async function BlogCategoryPage({ params }: PageProps) {
@@ -105,9 +107,13 @@ export default async function BlogCategoryPage({ params }: PageProps) {
 
         {posts.length > 0 ? (
           <div className="mb-8 rounded-2xl border border-white/10 bg-white/5 p-5 text-sm text-gray-300">
-            <p className="font-medium text-white mb-2">Internal reading path</p>
+            <p className="font-medium text-white mb-2">Start here</p>
             <p className="leading-6">
-              Start with any guide below, then use the related-article cards inside each post to move through connected topics.
+              {category === 'start-smart' ? (
+                <Link className="underline" href="/blog/start-smart/how-to-validate-a-business-idea">Test your idea before paying for a website</Link>
+              ) : (
+                <Link className="underline" href="/blog/build-and-scale/how-much-should-a-website-cost-small-business">Compare quotes with a three-year website budget</Link>
+              )}
             </p>
           </div>
         ) : null}
@@ -117,7 +123,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
           <section className="mb-8 rounded-2xl border border-white/10 bg-white/5 p-5">
             <div className="mb-4 flex items-center gap-2 text-sm font-medium text-white">
               <Link2 className="h-4 w-4 text-[--color-primary]" />
-              Topic paths in this section
+              Topics covered
             </div>
             <div className="flex flex-wrap gap-2">
               {Array.from(new Set(posts.map((post) => post.cluster).filter(Boolean))).slice(0, 8).map((cluster) => (

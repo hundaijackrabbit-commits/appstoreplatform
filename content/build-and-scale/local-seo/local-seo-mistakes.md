@@ -1,14 +1,19 @@
 ---
-title: "Local SEO Mistakes: Common Pitfalls to Avoid"
+title: "Local SEO Mistakes That Cost You Nearby Customers"
 slug: "local-seo-mistakes"
 category: "build-and-scale"
 cluster: "local-seo"
 published: true
-wordCount: 3233
-excerpt: "\"I've been working on SEO for 18 months and we still don't show up when people search for my service in my city.\""
+wordCount: 3464
+excerpt: "Check for conflicting business details, duplicate location pages and broken links between search results and your booking process."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Compare three public records
+
+Check your website footer, Google listing and busiest directory. Call the published numbers and open each booking link. Fix the source customers rely on first and record the date so you can check again.
+
+---
 
 "I've been working on SEO for 18 months and we still don't show up when people search for [my service] in [my city]."
 
@@ -545,8 +550,11 @@ Instead of generic "We provide plumbing services," write:
 
 **Your local competitors are likely making several of these mistakes right now.** Fix them systematically, and you'll gain significant competitive advantage in local search results.
 
-**Ready to audit your local SEO? Learn about [Google Business Profile optimization](#) or explore [local SEO strategies](#) to start improving your local rankings.**
+
 
 ---
 
 *This comprehensive guide provides proven strategies for avoiding local SEO mistakes and improving local search performance for sustained business growth.*
+
+**Read next**  
+[Google Business Profile Tips for Local Services](/blog/build-and-scale/google-business-profile-optimization)

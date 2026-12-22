@@ -1,14 +1,19 @@
 ---
-title: "Hidden Costs of Agencies: True Service Pricing Analysis"
+title: "Website Agency Fees to Check Before Signing"
 slug: "hidden-costs-of-agencies"
 category: "build-and-scale"
 cluster: "cost-vs-value"
 published: true
-wordCount: 2385
-excerpt: "\"The agency quoted us $8,500 for website development. Seemed reasonable. Eighteen months later, we've spent $23,400 and the project still isn't finished.\""
+wordCount: 2406
+excerpt: "Identify recurring charges, change fees and exit costs in a web design proposal. Get key answers in writing before paying a deposit."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Request an exit quote
+
+Ask “If we leave after month twelve, what will it cost to transfer the domain, files and data, and which licences must we replace?” Add the answer to your comparison alongside the initial build price.
+
+---
 
 "The agency quoted us $8,500 for website development. Seemed reasonable. Eighteen months later, we've spent $23,400 and the project still isn't finished."
 
@@ -517,8 +522,11 @@ Delayed launch impact + Budget overrun consequences + Time spent managing issues
 
 **Before signing any agency contract, calculate the true 3-year cost of ownership and compare alternatives. Your budget and sanity will thank you.**
 
-**Ready to explore alternatives? Learn about [choosing the right web developer](#) or discover [DIY vs professional website options](#) to make the best decision for your budget and needs.**
+
 
 ---
 
 *This comprehensive analysis helps business owners understand agency pricing realities and make informed decisions about professional website services.*
+
+**Read next**  
+[What Do You Own on Wix or Shopify?](/blog/start-smart/do-you-own-your-website-on-wix-shopify)

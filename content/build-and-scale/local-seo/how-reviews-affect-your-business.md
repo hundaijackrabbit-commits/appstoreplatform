@@ -1,14 +1,19 @@
 ---
-title: "How Reviews Affect Your Business: Reputation Management"
+title: "How Online Reviews Influence Local Customers"
 slug: "how-reviews-affect-your-business"
 category: "build-and-scale"
 cluster: "local-seo"
 published: true
-wordCount: 2779
-excerpt: "\"One bad review destroyed six months of marketing.\""
+wordCount: 2913
+excerpt: "Learn when to request a review, how to reply to complaints and which recurring concerns belong on your service pages."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Use a neutral review request
+
+“Thanks for choosing us. Would you share what went well and what we could improve? Here’s our review link.” Send the same invitation to all eligible customers without rewards or screening for happy clients.
+
+---
 
 "One bad review destroyed six months of marketing."
 
@@ -502,8 +507,11 @@ Subject: "How was your experience with [Business]?"
 
 **Your reputation is being built online right now, with or without your involvement.** The question is whether you'll shape that reputation or let it shape itself.
 
-**Ready to transform your online reputation? Learn about [local SEO optimization](#) or explore [Google Business Profile strategies](#) to maximize your review impact.**
+
 
 ---
 
 *This comprehensive guide provides proven strategies for leveraging online reviews to build business growth and competitive advantage.*
+
+**Read next**  
+[How to Build Trust on a Small Business Website](/blog/build-and-scale/building-trust-online-fast)

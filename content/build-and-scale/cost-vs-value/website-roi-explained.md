@@ -1,14 +1,19 @@
 ---
-title: "Website ROI Explained: Return on Investment Analysis"
+title: "Website ROI and Break-Even for Small Businesses"
 slug: "website-roi-explained"
 category: "build-and-scale"
 cluster: "cost-vs-value"
 published: true
-wordCount: 2840
-excerpt: "\"I spent $6,000 on a website two years ago. How do I know if it was worth it?\""
+wordCount: 2971
+excerpt: "Calculate how many additional booked jobs cover your website costs using contribution per job, recurring expenses and lead quality."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Calculate your break-even point
+
+An $800 build plus $160 of annual costs totals $960. At $120 per extra job after direct costs, you need eight additional jobs. If one in four qualified inquiries books, plan for 32 extra inquiries.
+
+---
 
 "I spent $6,000 on a website two years ago. How do I know if it was worth it?"
 
@@ -593,8 +598,11 @@ CLV = Average Order Value × Number of Orders per Year × Customer Lifespan × P
 
 **The question isn't whether websites deliver ROI—it's whether you're measuring and optimizing yours to capture its full potential.**
 
-**Ready to maximize your website's return? Learn about [website optimization strategies](#) or explore [tracking and analytics setup](#) to start improving your results immediately.**
+
 
 ---
 
 *This comprehensive guide helps business owners calculate, track, and improve their website ROI based on proven measurement strategies and real performance data.*
+
+**Read next**  
+[How to Tell Whether Your Website Generates Leads](/blog/build-and-scale/does-a-website-actually-get-leads)

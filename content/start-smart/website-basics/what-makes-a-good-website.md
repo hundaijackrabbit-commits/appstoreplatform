@@ -1,14 +1,19 @@
 ---
-title: "What Makes a Good Website: 12 Essential Elements for Business Success"
+title: "What Makes a Good Small Business Website?"
 slug: "what-makes-a-good-website"
 category: "start-smart"
 cluster: "website-basics"
 published: true
-wordCount: 1676
-excerpt: "\"I know I need a good website, but what does 'good' actually mean?\""
+wordCount: 1762
+excerpt: "Test whether a visitor can identify your service, verify your credibility and reach you quickly on a phone."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Run a five-second test
+
+Show someone your homepage for five seconds, then hide it. Ask what you do, where you work and what they would tap next. Rewrite the first screen around whichever answer they missed.
+
+---
 
 "I know I need a good website, but what does 'good' actually mean?"
 
@@ -419,8 +424,11 @@ A good website isn't about impressing other business owners or winning design aw
 
 **Remember**: Your website is a business tool first and a creative expression second. Judge it by results, not just appearance.
 
-**Ready to improve your website? Learn about [website costs](#) or explore [how to get a domain name](#) to get started.**
+
 
 ---
 
 *This guide was created to help business owners understand and implement website quality standards that drive real business results.*
+
+**Read next**  
+[What Pages Does a Small Business Website Need?](/blog/start-smart/what-pages-every-website-needs)

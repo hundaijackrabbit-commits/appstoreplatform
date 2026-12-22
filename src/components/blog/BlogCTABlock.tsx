@@ -17,21 +17,21 @@ export default function BlogCTABlock({
   title,
   description,
   buttonText,
-  buttonHref = "/#featured-products",
+  buttonHref = "/#pricing",
   className = ""
 }: BlogCTABlockProps) {
   
   const isMidContent = variant === 'mid-content';
   
   const defaultProps = isMidContent ? {
-    title: "Ready to Apply What You've Learned?",
-    description: "Stop reading theory. StartOva builds the actual website, code, and deployment so you can focus on growing your business.",
-    buttonText: "See Website Builds",
+    title: "Planning a website?",
+    description: "Compare the scope and starting price of a landing page, business website or store.",
+    buttonText: "Compare packages",
     icon: Target
   } : {
-    title: "Turn Knowledge Into Action",
-    description: "You've learned the concepts. Now get the owned website, GitHub code, and live deployment to make it real.",
-    buttonText: "Browse Website Builds", 
+    title: "What comes with your build?",
+    description: "Review the page limits, deployment and source files included in each StartOva package.",
+    buttonText: "Compare packages", 
     icon: Rocket
   };
 

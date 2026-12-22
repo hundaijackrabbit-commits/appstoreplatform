@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Home, BookOpen, FolderOpen, Link2, Rocket } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Home, BookOpen, FolderOpen } from 'lucide-react';
 import BlogContentRenderer from '@/components/blog/BlogContentRenderer';
 import BlogSlideDeck from '@/components/blog/BlogSlideDeck';
 import { getBlogSlideDeck } from '@/data/blogSlideDecks';
@@ -64,10 +64,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: post.excerpt || `Read ${post.title} on the StartOva blog.`,
       url: `https://startova.space/blog/${category}/${slug}`,
       type: 'article',
+      modifiedTime: post.updated,
       ...(heroImageUrl ? { images: [{ url: heroImageUrl, width: 1600, height: 900, alt: post.heroImageAlt || post.title }] } : {}),
     },
     twitter: {
-      card: 'summary_large_image',
+      card: heroImageUrl ? 'summary_large_image' : 'summary',
       title: post.title,
       description: post.excerpt || `Read ${post.title} on the StartOva blog.`,
       ...(heroImageUrl ? { images: [heroImageUrl] } : {}),
@@ -109,7 +110,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       },
     },
     datePublished: post.date || undefined,
-    dateModified: post.date || undefined,
+    dateModified: post.updated || post.date || undefined,
     image: post.heroImage ? `https://startova.space${post.heroImage}` : undefined,
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -152,11 +153,11 @@ export default async function BlogPostPage({ params }: PageProps) {
     <main className="min-h-screen bg-[--color-background] text-white px-6 py-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-wrap gap-3 mb-8">
@@ -215,6 +216,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             {post.title}
           </h1>
 
+          <p className="mb-4 text-sm text-gray-400">
+            StartOva · {Math.ceil(post.wordCount / 220)} min read
+            {post.updated && <> · Updated <time dateTime={post.updated}>{new Date(post.updated).toLocaleDateString('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })}</time></>}
+          </p>
           {post.excerpt ? (
             <p className="text-lg text-gray-400 leading-8 mb-10">
               {post.excerpt}
@@ -247,7 +252,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 Also Useful
               </p>
               <h2 className="text-2xl font-bold text-white">
-                Cross-topic guides
+                Explore the other collection
               </h2>
             </div>
             <div className="grid gap-4 md:grid-cols-3">

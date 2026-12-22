@@ -1,14 +1,19 @@
 ---
-title: "How to Move Your Business Online: Digital Transformation Guide"
+title: "How to Move an Existing Business Online"
 slug: "how-to-move-your-business-online"
 category: "build-and-scale"
 cluster: "digital-transformation"
 published: true
-wordCount: 2319
-excerpt: "\"We've been doing business the same way for 20 years. Now everyone's talking about 'going digital.' Where do we even start?\""
+wordCount: 2381
+excerpt: "Bring an offline service online in stages. Set expectations for inquiries, assign follow-up and keep phone customers supported during launch."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Run both channels for a week
+
+Put phone and web requests in the same queue. Assign one person to check for duplicates and unanswered inquiries at closing. Keep the phone number visible while customers try the new form.
+
+---
 
 "We've been doing business the same way for 20 years. Now everyone's talking about 'going digital.' Where do we even start?"
 
@@ -496,8 +501,11 @@ excerpt: "\"We've been doing business the same way for 20 years. Now everyone's 
 
 **Start with one small improvement this week. Your customers, employees, and bottom line will thank you.**
 
-**Ready to begin your digital transformation? Learn about [essential digital tools for small business](#) or explore [customer management systems](#) to take your first step toward digital efficiency.**
+
 
 ---
 
 *This comprehensive guide helps traditional business owners implement digital transformation gradually and effectively while maintaining the personal touch that makes them successful.*
+
+**Read next**  
+[How to Accept Online Bookings Without Double Booking](/blog/build-and-scale/how-to-accept-bookings-online)

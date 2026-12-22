@@ -13,6 +13,7 @@ export type BlogPostMeta = {
   cluster?: string;
   excerpt?: string;
   date?: string;
+  updated?: string;
   published?: boolean;
   heroImage?: string;
   heroImageAlt?: string;
@@ -119,6 +120,7 @@ function buildMetaFromFile(filePath: string, category: BlogCategory): BlogPostMe
     ...(cluster ? { cluster } : {}),
     excerpt,
     date: (data.date as string) || '',
+    updated: typeof data.updated === 'string' ? data.updated : undefined,
     published,
     heroImage: (data.heroImage as string) || '',
     heroImageAlt: (data.heroImageAlt as string) || title,
@@ -189,6 +191,7 @@ export function getPostByCategoryAndSlug(
       ...(cluster ? { cluster } : {}),
       excerpt: (data.excerpt as string) || '',
       date: (data.date as string) || '',
+      updated: typeof data.updated === 'string' ? data.updated : undefined,
       published,
       heroImage: (data.heroImage as string) || '',
       heroImageAlt: (data.heroImageAlt as string) || ((data.title as string) || formatTitleFromSlug(slugFromFile)),

@@ -1,14 +1,19 @@
 ---
-title: "Does a Website Actually Get Leads? Performance Data Analysis"
+title: "How to Tell Whether Your Website Generates Leads"
 slug: "does-a-website-actually-get-leads"
 category: "build-and-scale"
 cluster: "why-need-website"
 published: true
-wordCount: 2539
-excerpt: "\"I've had my website for six months and haven't gotten a single lead from it. Websites don't work for my business.\""
+wordCount: 2618
+excerpt: "Track phone calls, quote requests and booked jobs. Separate low traffic from a broken contact form or a slow sales response."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Follow five inquiries
+
+For the next five leads, log source, requested service, reply time and outcome. If all five are outside your area, make your service boundary visible above the form before buying more traffic.
+
+---
 
 "I've had my website for six months and haven't gotten a single lead from it. Websites don't work for my business."
 
@@ -544,8 +549,11 @@ excerpt: "\"I've had my website for six months and haven't gotten a single lead 
 
 **Your potential customers are searching online right now.** The choice is simple: be found with a lead-generating website, or watch competitors capture those customers instead.
 
-**Ready to transform your website into a lead generation machine? Learn about [website conversion optimization](#) or explore [local SEO strategies](#) to maximize your online presence.**
+
 
 ---
 
 *This comprehensive analysis provides data-driven evidence for website lead generation potential and proven strategies for maximizing results.*
+
+**Read next**  
+[Website ROI and Break-Even for Small Businesses](/blog/build-and-scale/website-roi-explained)

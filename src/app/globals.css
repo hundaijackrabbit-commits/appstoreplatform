@@ -268,3 +268,10 @@ body {
   gap: 0.75rem;
 }
 
+
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose table { width: 100%; margin: 1rem 0 2rem; }
+.blog-prose th, .blog-prose td { padding: .75rem; border-bottom: 1px solid var(--border); }
+.blog-prose th { color: white; background: var(--secondary); }
+.blog-prose h2 { scroll-margin-top: 5rem; }

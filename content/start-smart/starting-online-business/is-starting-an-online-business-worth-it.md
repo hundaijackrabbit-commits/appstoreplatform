@@ -1,14 +1,19 @@
 ---
-title: "Is Starting an Online Business Worth It? Honest Analysis for 2026"
+title: "Is Starting an Online Business Worth Your Time?"
 slug: "is-starting-an-online-business-worth-it"
 category: "start-smart"
 cluster: "starting-online-business"
 published: true
-wordCount: 2112
-excerpt: "\"Should I start an online business or just keep my day job?\""
+wordCount: 2178
+excerpt: "Estimate startup risk and the hourly return from a small online business using a limited trial and a clear stopping rule."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Set a trial budget
+
+Cap a test at $100 and ten hours. If it brings in $250 and uses the whole budget, you earned $15 per hour before taxes. Compare that with another use of those hours and the likelihood of repeat orders.
+
+---
 
 "Should I start an online business or just keep my day job?"
 
@@ -460,8 +465,11 @@ If you scored high on the assessment framework and have strong reasons for start
 
 **The question isn't whether online business is worth it for everyone — it's whether it's worth it for you, right now, in your specific situation.**
 
-**Ready to make your decision? Learn about [how to start an online business](#) if you're ready to proceed, or explore [passive income strategies](#) if you prefer lower-risk approaches.**
+
 
 ---
 
 *This analysis was created to help people make informed decisions about online entrepreneurship based on realistic expectations and personal circumstances.*
+
+**Read next**  
+[Making Money Online and Calculating Real Earnings](/blog/start-smart/truth-about-making-money-online)

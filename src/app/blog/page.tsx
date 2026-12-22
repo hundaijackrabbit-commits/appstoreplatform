@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Briefcase, ChevronLeft, Link2, Rocket } from 'lucide-react';
-import { getFeaturedPublishedPosts, getPublishedPostsByCategory } from '@/lib/blog';
+import { getPublishedPostsByCategory } from '@/lib/blog';
 export const metadata = {
-  title: 'StartOva Blog',
-  description: 'Read StartOva guides on website ownership, online business, local growth, and building online without platform lock-in.',
+  title: 'Website Planning and Local Business Guides',
+  openGraph: { title: 'Website Planning and Local Business Guides', description: 'Compare website costs, check what you own and learn how to turn local searches into calls, quotes and booked work.', url: 'https://startova.space/blog', type: 'website' },
+  twitter: { card: 'summary', title: 'Website Planning and Local Business Guides', description: 'Compare website costs, check what you own and learn how to turn local searches into calls, quotes and booked work.' },
+  description: 'Compare website costs, check what you own and learn how to turn local searches into calls, quotes and booked work.',
   alternates: {
     canonical: 'https://startova.space/blog',
   },
@@ -13,7 +15,15 @@ export const revalidate = 3600;
 export default function BlogHubPage() {
   const startSmartPosts = getPublishedPostsByCategory('start-smart');
   const buildAndScalePosts = getPublishedPostsByCategory('build-and-scale');
-  const featuredPosts = getFeaturedPublishedPosts(6);
+  const guides = [...startSmartPosts, ...buildAndScalePosts];
+  const featuredPosts = [
+    'how-much-should-a-website-cost-small-business',
+    'do-you-own-your-website-on-wix-shopify',
+    'what-pages-every-website-needs',
+    'google-business-profile-optimization',
+    'does-a-website-actually-get-leads',
+    'website-roi-explained',
+  ].flatMap(slug => guides.filter(post => post.slug === slug));
 
   const startSmartCount = startSmartPosts.length;
   const buildAndScaleCount = buildAndScalePosts.length;
@@ -34,16 +44,15 @@ export default function BlogHubPage() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-[--color-primary] mb-6">
             <BookOpen className="w-4 h-4" />
-            StartOva Blog Hub
+            StartOva Journal
           </div>
 
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
-            Choose Your Reading Path
+            Build a website that earns its keep
           </h1>
 
           <p className="max-w-3xl mx-auto text-lg text-gray-400 leading-relaxed">
-            One section helps beginners start online. The other helps small businesses
-            grow with a stronger digital presence.
+            Compare website costs, check what you own and learn how to turn local searches into calls, quotes and booked work.
           </p>
         </div>
 
@@ -54,19 +63,19 @@ export default function BlogHubPage() {
               <Link2 className="h-5 w-5 text-[--color-primary]" />
             </div>
             <div>
-              <p className="text-sm uppercase tracking-[0.16em] text-[--color-muted]">Internal Linking Map</p>
-              <h2 className="text-xl font-semibold text-white">Start with a topic path</h2>
+              <p className="text-sm uppercase tracking-[0.16em] text-[--color-muted]">Quick answers</p>
+              <h2 className="text-xl font-semibold text-white">What are you deciding today?</h2>
             </div>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
-            <Link href="/blog/start-smart" className="rounded-2xl border border-white/10 bg-black/10 p-4 text-sm text-gray-300 hover:bg-white/10 transition">
-              Learn how website ownership works
+            <Link href="/blog/start-smart/do-you-own-your-website-on-wix-shopify" className="rounded-2xl border border-white/10 bg-black/10 p-4 text-sm text-gray-300 hover:bg-white/10 transition">
+              Can I take my website with me?
             </Link>
-            <Link href="/blog/build-and-scale" className="rounded-2xl border border-white/10 bg-black/10 p-4 text-sm text-gray-300 hover:bg-white/10 transition">
-              Build a stronger business presence
+            <Link href="/blog/start-smart/what-pages-every-website-needs" className="rounded-2xl border border-white/10 bg-black/10 p-4 text-sm text-gray-300 hover:bg-white/10 transition">
+              Which pages do I need?
             </Link>
-            <Link href="/#featured-products" className="rounded-2xl border border-green-400/20 bg-green-400/10 p-4 text-sm text-green-200 hover:bg-green-400/15 transition">
-              Browse owned website builds
+            <Link href="/#pricing" className="rounded-2xl border border-green-400/20 bg-green-400/10 p-4 text-sm text-green-200 hover:bg-green-400/15 transition">
+              What does StartOva charge?
             </Link>
           </div>
         </section>
@@ -139,14 +148,14 @@ export default function BlogHubPage() {
                   Featured Guides
                 </p>
                 <h2 className="text-2xl font-semibold text-white">
-                  Start with these internal paths
+                  From your first quote to your first lead
                 </h2>
               </div>
               <Link
-                href="/blog"
+                href="/blog/start-smart/how-to-start-an-online-business"
                 className="inline-flex items-center gap-2 text-sm font-medium text-[--color-primary]"
               >
-                View all guides
+                Start a business online
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -188,10 +197,10 @@ export default function BlogHubPage() {
           <Rocket className="mx-auto mb-3 h-6 w-6 text-green-300" />
           <h2 className="text-2xl font-semibold text-white mb-3">Ready to turn the learning into a launch?</h2>
           <p className="mx-auto mb-5 max-w-2xl text-gray-300">
-            The blog explains the problems. StartOva builds the owned website, codebase, and live deployment so you can move forward.
+            Compare page limits, launch support and the files you receive with each website package.
           </p>
-          <Link href="/#featured-products" className="inline-flex items-center gap-2 rounded-xl bg-green-400 px-5 py-3 font-semibold text-black hover:bg-green-300 transition">
-            See website builds
+          <Link href="/#pricing" className="inline-flex items-center gap-2 rounded-xl bg-green-400 px-5 py-3 font-semibold text-black hover:bg-green-300 transition">
+            Compare website packages
             <ArrowRight className="h-4 w-4" />
           </Link>
         </section>

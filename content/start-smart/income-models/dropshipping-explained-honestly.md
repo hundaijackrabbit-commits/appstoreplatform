@@ -1,14 +1,19 @@
 ---
-title: "Dropshipping Explained: Honest Guide for 2026"
+title: "Is Dropshipping Profitable After Fees and Returns?"
 slug: "dropshipping-explained-honestly"
 category: "start-smart"
 cluster: "income-models"
 published: true
-wordCount: 1245
-excerpt: "\"Can I really start a dropshipping business with just $100?\""
+wordCount: 1330
+excerpt: "Calculate what remains from a dropshipping order after supplier charges, shipping, payment fees, returns and customer acquisition."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Set a limit for advertising
+
+On a $45 order, subtract $23 for the supplier, $6 shipping, $2 fees and a $4 return allowance. That leaves $10 before ads and overhead. A $12 ad cost per order already puts you $2 behind.
+
+---
 
 "Can I really start a dropshipping business with just $100?"
 
@@ -220,8 +225,11 @@ Dropshipping isn't impossible, but it's much harder than the YouTube videos make
 
 **Remember Alex from the introduction?** He used his hard-learned marketing lessons to start a local marketing consultancy. Six months later, he's making more per month than his dropshipping store ever did, with better margins and happier customers.
 
-**Ready to explore alternatives? Learn about [service business models](#) or [traditional e-commerce strategies](#) that might be better fits for your situation.**
+
 
 ---
 
 *This honest analysis helps entrepreneurs evaluate dropshipping realistically based on actual success rates and requirements.*
+
+**Read next**  
+[Ecommerce or Services? Compare Costs and Workload](/blog/start-smart/ecommerce-vs-service-business)

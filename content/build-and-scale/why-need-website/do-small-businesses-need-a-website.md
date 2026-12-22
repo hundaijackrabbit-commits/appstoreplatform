@@ -1,14 +1,19 @@
 ---
-title: "Do Small Businesses Need a Website? Essential Analysis for 2026"
+title: "Do Local Businesses Need a Website With Google Maps?"
 slug: "do-small-businesses-need-a-website"
 category: "build-and-scale"
 cluster: "why-need-website"
 published: true
-wordCount: 1319
-excerpt: "\"I run a successful landscaping business through word-of-mouth. Do I really need a website?\""
+wordCount: 1344
+excerpt: "Decide what your website should do alongside a Google Business Profile, from explaining service boundaries to qualifying quote requests."
+updated: "2026-12-22"
 ---
 
-## Introduction
+## Check the gap after a map search
+
+Search your business name on a phone. Can a customer tell whether you serve their postal code, what the callout costs and how to send a photo? Put unanswered questions on the page linked from Maps.
+
+---
 
 "I run a successful landscaping business through word-of-mouth. Do I really need a website?"
 
@@ -315,3 +320,6 @@ The data is clear: small businesses need websites to compete effectively, build 
 ---
 
 *This analysis provides business owners with concrete evidence for making informed website investment decisions based on current market realities and customer behavior.*
+
+**Read next**  
+[Google Business Profile Tips for Local Services](/blog/build-and-scale/google-business-profile-optimization)
