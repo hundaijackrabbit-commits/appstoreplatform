@@ -5,8 +5,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 max-w-7xl mx-auto px-6 pb-12 pt-16">
-      <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 shadow-[0_18px_60px_rgba(0,0,0,0.24)]">
+    <footer className="relative z-10 max-w-7xl mx-auto min-w-0 w-full px-4 sm:px-6 pb-12 pt-16">
+      <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-5 sm:p-8 [overflow-wrap:anywhere] shadow-[0_18px_60px_rgba(0,0,0,0.24)]">
         <div className="grid gap-8 md:grid-cols-4">
           
           {/* Brand & Description */}
