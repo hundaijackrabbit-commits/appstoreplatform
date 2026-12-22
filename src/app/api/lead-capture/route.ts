@@ -1,170 +1,49 @@
 import { NextResponse } from 'next/server';
-import { getProductById } from '@/data/products';
+import { Resend } from 'resend';
+import { getProductById, calculatePrice } from '@/data/products';
+
+const fail = (error: string, status = 400) => NextResponse.json({ success: false, error }, { status });
+const unavailable = () => fail('We could not confirm delivery. Please email support@startova.space directly.', 503);
+const clean = (value: unknown) => typeof value === 'string' ? value.trim() : '';
 
 export async function POST(req: Request) {
-  try {
-    const body = await req.json();
-    const { name, email, projectType, message, productId, selectedAddons, totalPrice } = body;
+  if (!req.headers.get('content-type')?.includes('application/json')) return fail('Expected JSON', 415);
+  if (Number(req.headers.get('content-length')) > 16000) return fail('Request too long', 413);
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== 'object' || body.fax) return fail('Invalid request');
+  const email = clean(body.email);
+  const name = clean(body.name);
+  const message = clean(body.message);
+  const blog = body.projectType === 'blog-subscription';
+  const home = body.projectType === 'homepage';
+  if (email.length > 254 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return fail('Check your email address.');
+  if (!blog && (!name || name.length > 100 || /[\r\n]/.test(name))) return fail('Enter your name.');
+  if (message.length > 2500 || (home && !message)) return fail('Describe your project in up to 2,500 characters.');
 
-    // Handle different types of leads
-    const isBlogSubscription = projectType === 'blog-subscription';
-    
-    // Basic validation
-    if (!email) {
-      return NextResponse.json(
-        { success: false, error: 'Email is required' },
-        { status: 400 }
-      );
-    }
-
-    if (!isBlogSubscription && (!name || !productId)) {
-      return NextResponse.json(
-        { success: false, error: 'Name and product are required for project requests' },
-        { status: 400 }
-      );
-    }
-
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { success: false, error: 'Please enter a valid email address' },
-        { status: 400 }
-      );
-    }
-
-    let product = null;
-    if (productId && !isBlogSubscription) {
-      product = getProductById(productId);
-      if (!product) {
-        return NextResponse.json(
-          { success: false, error: 'Invalid product' },
-          { status: 400 }
-        );
-      }
-    }
-
-    // In a real app, you would:
-    // 1. Save to database
-    // 2. Send confirmation email
-    // 3. Notify team of new lead
-    
-    // For now, just log the lead (in production, save to database)
-    if (isBlogSubscription) {
-      console.log('New blog subscription:', {
-        email,
-        projectType,
-        message,
-        timestamp: new Date().toISOString(),
-      });
-
-      // Simulate sending subscription confirmation email
-      await sendBlogSubscriptionEmail({ email });
-    } else {
-      console.log('New lead captured:', {
-        name,
-        email,
-        projectType,
-        message,
-        productId: product?.id,
-        productName: product?.name,
-        selectedAddons,
-        totalPrice,
-        timestamp: new Date().toISOString(),
-      });
-
-      // Simulate sending confirmation email
-      await sendConfirmationEmail({
-        name,
-        email,
-        productName: product?.name || '',
-        totalPrice: totalPrice || 0,
-      });
-    }
-
-    // Generate a simple lead ID for tracking
-    const leadId = `lead_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-
-    const responseMessage = isBlogSubscription 
-      ? 'Thank you for subscribing! You\'ll receive our next guide soon.'
-      : 'Thank you for your interest! We\'ll be in touch within 4 hours.';
-
-    return NextResponse.json({
-      success: true,
-      message: responseMessage,
-      leadId,
-    });
-  } catch (error: any) {
-    console.error('LEAD CAPTURE ERROR:', error);
-    return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to process request' },
-      { status: 500 }
-    );
+  let details = '';
+  if (home) {
+    const plan = clean(body.plan);
+    if (!['One page', 'Business website', 'Store or custom site', 'Help me choose'].includes(plan)) return fail('Choose a project type.');
+    details = 'Homepage quote request • ' + plan;
+  } else if (!blog) {
+    const product = getProductById(clean(body.productId));
+    if (!product) return fail('Choose a product.');
+    const selected: string[] = product.addons.filter(a => Array.isArray(body.selectedAddons) && body.selectedAddons.includes(a.id)).map(a => a.id);
+    details = [product.name, ...selected, 'Estimate in USD ' + calculatePrice(product, selected)].join(' • ');
   }
-}
-
-// Simulated email function - in production, use a service like SendGrid, Resend, etc.
-async function sendConfirmationEmail({ name, email, productName, totalPrice }: {
-  name: string;
-  email: string;
-  productName: string;
-  totalPrice: number;
-}) {
-  // This is where you'd integrate with your email service
-  console.log(`Sending confirmation email to ${email}:`);
-  console.log(`
-Subject: StartOva Project Request Received - ${productName}
-
-Hi ${name},
-
-Thank you for your interest in ${productName}! We've received your project request.
-
-Project Details:
-- Product: ${productName}
-- Estimated Cost: $${totalPrice}
-
-What's Next:
-1. Our team will review your requirements within 4 hours
-2. We'll send you a detailed project plan and timeline
-3. Upon approval, we'll begin development immediately
-
-Questions? Reply to this email or contact us at support@startova.space
-
-Best regards,
-The StartOva Team
-  `);
-  
-  // In production, replace with actual email service:
-  // await emailService.send({
-  //   to: email,
-  //   subject: `StartOva Project Request Received - ${productName}`,
-  //   template: 'lead-confirmation',
-  //   data: { name, productName, totalPrice }
-  // });
-}
-
-// Blog subscription confirmation email
-async function sendBlogSubscriptionEmail({ email }: { email: string }) {
-  console.log(`Sending blog subscription confirmation to ${email}:`);
-  console.log(`
-Subject: Welcome to StartOva's Website Ownership Guide Series
-
-Hi there!
-
-Thank you for subscribing to our website ownership guide series. You're now part of a community of 2,000+ business owners learning to build and own their digital presence.
-
-What to expect:
-✓ Weekly actionable guides delivered to your inbox
-✓ No-fluff content focused on practical business outcomes  
-✓ Tips on avoiding platform lock-in and building real digital assets
-
-Your next guide will arrive within a week. Each one builds on the previous, so you'll develop a complete understanding of website ownership step by step.
-
-Questions? Reply to this email — we read every message.
-
-Best regards,
-The StartOva Team
-
-P.S. Ready to skip the theory and get your owned website built? Check out our professional website builds at https://startova.space/#featured-products
-  `);
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM_EMAIL;
+  if (!key || !from) return unavailable();
+  try {
+    const { data, error } = await new Resend(key).emails.send({
+      from, to: 'support@startova.space', replyTo: email,
+      subject: blog ? 'StartOva guide signup request' : 'StartOva website inquiry',
+      text: blog ? 'Guide signup requested by ' + email + ' on ' + new Date().toISOString()
+        : [details, name, email, '', message].join('\n'),
+    });
+    if (error || !data?.id) return unavailable();
+    return NextResponse.json({ success: true, leadId: data.id });
+  } catch {
+    return unavailable();
+  }
 }

@@ -14,7 +14,7 @@ interface BlogEmailCaptureProps {
 
 export default function BlogEmailCapture({
   title = "Get More Guides Like This",
-  description = "Join 2,000+ business owners getting actionable website ownership guides delivered weekly.",
+  description = "Request email updates about new website ownership guides.",
   placeholder = "Enter your email address",
   className = ""
 }: BlogEmailCaptureProps) {
@@ -102,7 +102,7 @@ export default function BlogEmailCapture({
         <CheckCircle className="h-8 w-8 text-green-400 mx-auto mb-3" />
         <h3 className="text-lg font-semibold text-white mb-2">Thanks for subscribing!</h3>
         <p className="text-sm text-gray-300">
-          You'll receive our next guide within the week.
+          Your request for guide updates has been sent.
         </p>
       </div>
     );

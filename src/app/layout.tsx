@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://startova.space"),
   applicationName: "StartOva",
   title: {
-    default: "Own Your Website | No Subscriptions | StartOva",
+    default: "Small Business Website Design from US$299 | StartOva",
     template: "%s | StartOva",
   },
   description:
-    "Build and own your website with full code, GitHub-ready files, ZIP delivery, and live deployment. No subscriptions. No lock-in. Launch your business in days.",
+    "StartOva builds and launches mobile-friendly websites for small businesses. Show your work, collect quote requests and keep your files. From US$299.",
   keywords: [
     "own your website",
     "website without subscription",
@@ -70,9 +70,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "StartOva - Own Your Website, Code, and Launch",
+    title: "Small Business Websites from US$299 | StartOva",
     description:
-      "Get a real website or app you fully own. Includes GitHub-ready files, ZIP delivery, and live deployment. No platform lock-in.",
+      "StartOva builds and launches mobile-friendly websites for small businesses. Show your work, collect quote requests and keep your files. From US$299.",
     url: "https://startova.space",
     siteName: "StartOva",
     locale: "en_CA",
@@ -80,9 +80,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Own Your Website - StartOva",
+    title: "Small Business Websites | StartOva",
     description:
-      "Stop renting your website. Own your code, get the files, and launch in days.",
+      "StartOva builds and launches mobile-friendly websites for small businesses. Show your work, collect quote requests and keep your files. From US$299.",
   },
 };
 
@@ -151,7 +151,7 @@ export default function RootLayout({
             name: "StartOva",
             url: "https://startova.space",
             description:
-              "Build and own your website with full code, ZIP delivery, GitHub-ready files, and live deployment.",
+              "StartOva builds and launches mobile-friendly websites for small businesses. Show your work, collect quote requests and keep your files. From US$299.",
           })}
         </Script>
 

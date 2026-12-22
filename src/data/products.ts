@@ -15,7 +15,7 @@ export const PRODUCTS: Product[] = [
       'SEO Optimized'
     ],
     keyFeatures: [
-      'Launch-ready within 48 hours',
+      'Estimated build time of 3–5 business days',
       'Mobile-first responsive design',
       'Built-in lead capture forms'
     ],

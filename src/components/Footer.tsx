@@ -5,8 +5,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 max-w-7xl mx-auto px-6 pb-12 pt-16">
-      <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 shadow-[0_18px_60px_rgba(0,0,0,0.24)]">
+    <footer className="relative z-10 max-w-7xl mx-auto min-w-0 w-full px-4 sm:px-6 pb-12 pt-16">
+      <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-5 sm:p-8 [overflow-wrap:anywhere] shadow-[0_18px_60px_rgba(0,0,0,0.24)]">
         <div className="grid gap-8 md:grid-cols-4">
           
           {/* Brand & Description */}
@@ -18,8 +18,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Own your website with full source code, GitHub access, and commercial rights. 
-              No subscriptions. No platform lock-in. Build your business on your terms.
+              Websites for small businesses. We handle the build and launch, and you keep the files.
             </p>
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Globe className="w-4 h-4" />
@@ -120,9 +119,7 @@ export default function Footer() {
         {/* Bottom Note */}
         <div className="border-t border-white/10 mt-6 pt-6 text-center">
           <p className="text-xs text-gray-500 leading-relaxed max-w-3xl mx-auto">
-            StartOva helps entrepreneurs and small business owners own their websites, source code, and digital business assets. 
-            Unlike hosted website builders and subscription store platforms, StartOva focuses on real project handoff, 
-            GitHub-ready delivery, ZIP access, and live deployment so users can launch with more control and less long-term platform dependency.
+            Prices are in US dollars. Third-party hosting, domains and paid tools may carry separate fees.
           </p>
         </div>
       </div>

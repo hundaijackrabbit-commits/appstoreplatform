@@ -268,7 +268,7 @@ export default function ProductDetailClient() {
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">
                       <h4 className="text-white font-medium">Order Review</h4>
-                      <span className="text-green-400 text-sm font-medium">0-4 hours</span>
+                      <span className="text-green-400 text-sm font-medium">First step</span>
                     </div>
                     <p className="text-gray-300 text-sm">We review your requirements and confirm project scope</p>
                   </div>
@@ -294,7 +294,7 @@ export default function ProductDetailClient() {
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">
                       <h4 className="text-white font-medium">Deployment & Delivery</h4>
-                      <span className="text-blue-400 text-sm font-medium">Within 24 hours</span>
+                      <span className="text-blue-400 text-sm font-medium">After approval</span>
                     </div>
                     <p className="text-gray-300 text-sm">Live deployment, GitHub repo, and download link delivered to your email</p>
                   </div>
@@ -303,9 +303,7 @@ export default function ProductDetailClient() {
 
               <div className="mt-6 p-4 rounded-xl bg-gradient-to-r from-green-400/10 to-blue-400/10 border border-green-400/20">
                 <p className="text-green-200 text-sm">
-                  <strong>Total Timeline:</strong> Most projects are completed and delivered within {
-                    product.buildTime.max + 28
-                  } hours of order confirmation.
+                  <strong>Estimated build time</strong> {product.buildTime.display} once we have your content. Confirm the timeline for any extras before ordering.
                 </p>
               </div>
             </motion.div>
